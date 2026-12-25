@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Weather Forecast</title>
+  <meta name="description" content="Real-time current weather and 5-day forecast app.">
+
+  <!-- Apply saved or system theme before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('weather_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="app-title">Weather Forecast</h1>
+      <button
+        id="theme-toggle"
+        class="btn btn-secondary"
+        type="button"
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+      >
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="visually-hidden">Search city</h2>
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-field">
+          <label for="city-input" class="visually-hidden">City name</label>
+          <input
+            id="city-input"
+            type="search"
+            placeholder="Enter city name (e.g. Bengaluru, London)"
+            autocomplete="off"
+            required
+          >
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </section>
+
+    <div id="loading" class="loading-box" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading weather...</span>
+    </div>
+
+    <div id="error-box" class="error-box" role="alert" hidden>
+      <p id="error-message"></p>
+    </div>
+
+    <section id="current-section" class="panel current-card" aria-labelledby="city-name" hidden>
+      <div class="current-header">
+        <div>
+          <h2 id="city-name" class="city-name"></h2>
+          <p id="current-condition" class="current-condition"></p>
+        </div>
+        <div id="current-icon" class="weather-icon" aria-hidden="true"></div>
+      </div>
+
+      <p id="current-temp" class="current-temp"></p>
+
+      <dl class="metrics-grid">
+        <div class="metric-item">
+          <dt>Humidity</dt>
+          <dd id="metric-humidity"></dd>
+        </div>
+        <div class="metric-item">
+          <dt>Wind Speed</dt>
+          <dd id="metric-wind"></dd>
+        </div>
+        <div class="metric-item">
+          <dt>Pressure</dt>
+          <dd id="metric-pressure"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="forecast-section" aria-labelledby="forecast-heading" hidden>
+      <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
