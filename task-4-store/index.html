@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storefront — Product Catalog &amp; Cart</title>
+  <meta name="description" content="E-Commerce product catalog with shopping cart and simulated checkout.">
+
+  <!-- Apply saved or system theme before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('store_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Storefront</h1>
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="btn btn-secondary"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span id="theme-label">Dark</span>
+        </button>
+
+        <button
+          id="cart-toggle"
+          class="btn btn-primary"
+          type="button"
+          aria-label="Open shopping cart"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <span>Cart</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Controls -->
+    <section class="panel controls-panel" aria-label="Search and filter products">
+      <div class="search-field">
+        <label for="search-input" class="visually-hidden">Search products</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search products..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter by category">
+        <button class="filter-btn is-active" type="button" data-category="all">All</button>
+        <button class="filter-btn" type="button" data-category="electronics">Electronics</button>
+        <button class="filter-btn" type="button" data-category="jewelery">Jewelry</button>
+        <button class="filter-btn" type="button" data-category="clothing">Clothing</button>
+      </div>
+    </section>
+
+    <!-- Loading / Error / Empty States -->
+    <div id="loading-state" class="status-box" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading products...</span>
+    </div>
+
+    <div id="error-state" class="status-box error-box" role="alert" hidden>
+      <p id="error-message">Unable to load products.</p>
+      <button id="retry-btn" class="btn btn-primary" type="button">Retry</button>
+    </div>
+
+    <div id="empty-state" class="status-box" hidden>
+      <p>No products match your search or category filter.</p>
+    </div>
+
+    <!-- Product Grid -->
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="visually-hidden">Products</h2>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+    >
+      <div class="drawer-header">
+        <h2 id="cart-title">Shopping Cart</h2>
+        <button id="cart-close" class="btn btn-secondary btn-sm" type="button" aria-label="Close shopping cart">
+          Close
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div id="cart-body" class="drawer-body">
+          <p id="cart-empty" class="cart-empty">Your cart is empty.</p>
+          <ul id="cart-list" class="cart-list"></ul>
+        </div>
+
+        <div class="drawer-footer">
+          <p class="demo-note">Shipping ₹99 (free at ₹999+).</p>
+        <dl class="totals-list">
+          <div class="total-row">
+            <dt>Subtotal</dt>
+            <dd id="cart-subtotal">₹0.00</dd>
+          </div>
+          <div class="total-row">
+            <dt>GST (18% demo)</dt>
+            <dd id="cart-tax">₹0.00</dd>
+          </div>
+          <div class="total-row">
+            <dt>Shipping</dt>
+            <dd id="cart-shipping">₹0.00</dd>
+          </div>
+          <div class="total-row total-row-grand">
+            <dt>Total</dt>
+            <dd id="cart-total">₹0.00</dd>
+          </div>
+        </dl>
+        <button id="checkout-btn" class="btn btn-primary btn-full" type="button" disabled>
+          Proceed to Checkout
+        </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Simulated Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="checkout-title">Simulated Checkout</h2>
+        <button id="checkout-close" class="btn btn-secondary btn-sm" type="button" aria-label="Close checkout">
+          Close
+        </button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <p class="demo-note">Demo only: no payment is processed and details are not stored or sent.</p>
+
+        <div class="form-field">
+          <label for="checkout-name">Full name</label>
+          <input id="checkout-name" type="text" autocomplete="off" required>
+        </div>
+
+        <div class="form-field">
+          <label for="checkout-address">Shipping address</label>
+          <textarea id="checkout-address" rows="3" required></textarea>
+        </div>
+
+        <p id="checkout-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button id="checkout-cancel" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Place Demo Order</button>
+        </div>
+      </form>
+
+      <div id="order-confirmation" class="order-confirmation" hidden>
+        <p id="confirmation-message" class="confirmation-message"></p>
+        <button id="confirmation-done" class="btn btn-primary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
