@@ -1,15 +1,39 @@
-# Task 1: Developer Portfolio
+# Developer Portfolio
 
-A responsive developer portfolio built with semantic HTML5, plain CSS (Flexbox and Grid), and vanilla JavaScript.
+**Live:** https://yr-dev-portfolio.vercel.app/
+
+A responsive developer portfolio built for Task 1 of the Datheon Full Stack Web Development Internship.
 
 ## Features
 
-- Mobile-first responsive layout
-- Forest palette light and dark themes persisted in `localStorage` with system preference fallback and no flash of wrong theme
-- Smooth scrolling with `scroll-margin-top` offset for the sticky header
-- Accessible mobile hamburger menu (closes on link click and `Escape`)
-- Project detail modal with focus trapping and keyboard/outside-click dismissal
+- Responsive layout
+- Dark/light theme
+- Smooth scrolling
+- Mobile menu
+- Project popups
+- Resume download
 
-## Remaining TODOs
+## Tech Used
 
-- Add resume PDF at `assets/resume/resume.pdf`
+- HTML
+- CSS
+- JavaScript
+- Vercel
+
+## Folder Structure
+
+```text
+task-1-portfolio/
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+└── assets/
+    ├── images/
+    └── resume/
+        └── Resume.pdf
+```
+
+## Run Locally
+
+Open `index.html` directly in a browser, or serve the `task-1-portfolio/` folder with any static server (such as VS Code Live Server).

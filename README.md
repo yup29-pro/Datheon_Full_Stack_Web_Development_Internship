@@ -4,6 +4,6 @@ Repository for projects and tasks completed during the Datheon Full Stack Web De
 
 ## Tasks
 
-| Task | Project | Status |
-| :--- | :--- | :--- |
-| Task 1 | [Developer Portfolio](./task-1-portfolio/) | In progress |
+| Task | Project | Status | Live Link |
+| :--- | :--- | :--- | :--- |
+| Task 1 | [Developer Portfolio](./task-1-portfolio/) | Completed | https://yr-dev-portfolio.vercel.app/ |
