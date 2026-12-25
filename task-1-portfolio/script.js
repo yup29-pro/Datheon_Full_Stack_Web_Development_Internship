@@ -53,30 +53,33 @@
 
   /* --- Project Modal --- */
   var projects = {
-    vidyaai: {
-      title: 'VidyaAI',
-      description:
-        "An AI-powered personalized learning platform for government schools in Karnataka, with personalized homework, doubt explanations in the student's language and teacher insights.",
-      tech: 'React, Vite, Tailwind CSS, FastAPI, Python, Groq (Llama 3.3 70B), Azure Speech',
-      repo: 'https://github.com/yup29-pro/VidyaAi'
+    'task-manager': {
+      title: 'Task Manager',
+      description: 'Add, edit, delete and filter tasks, with categories, due dates and saved data.',
+      tech: 'HTML, CSS, JavaScript, localStorage',
+      link: 'https://yr-task-manager.vercel.app/',
+      linkLabel: 'Live demo'
     },
-    specdeploy: {
-      title: 'SpecDeploy',
-      description: 'Natural language to production pipeline.',
-      tech: 'React, Vite, Python, FastAPI, Groq (Llama 3.3 70B), GitHub Actions',
-      repo: 'https://github.com/yup29-pro/SpecDepoly'
+    'weather-forecast': {
+      title: 'Weather Forecast',
+      description: 'Search a city for current weather and a 5-day forecast.',
+      tech: 'HTML, CSS, JavaScript, Open-Meteo API',
+      link: 'https://yr-weather-app.vercel.app/',
+      linkLabel: 'Live demo'
+    },
+    'ecommerce-store': {
+      title: 'E-Commerce Store',
+      description: 'Product search, category filters, shopping cart in rupees and demo checkout.',
+      tech: 'HTML, CSS, JavaScript, FakeStoreAPI',
+      link: 'https://yr-e-store.vercel.app',
+      linkLabel: 'Live demo'
     },
     'stock-analysis': {
       title: 'Stock Analysis',
       description: 'A stock market trend analyzer that works with real-time market data.',
       tech: 'Python, yfinance, Pandas, Plotly',
-      repo: 'https://github.com/yup29-pro/Stock_Analysis'
-    },
-    'ui-ux': {
-      title: 'UI-UX',
-      description: 'A basic mobile UI/UX design for an internship app.',
-      tech: null,
-      repo: 'https://github.com/yup29-pro/UI-UX'
+      link: 'https://github.com/yup29-pro/Stock_Analysis',
+      linkLabel: 'View on GitHub'
     }
   };
 
@@ -110,7 +113,8 @@
       modalTech.textContent = '';
       modalMeta.hidden = true;
     }
-    modalRepo.href = data.repo;
+    modalRepo.href = data.link;
+    modalRepo.textContent = data.linkLabel;
 
     modal.hidden = false;
     modalClose.focus();
