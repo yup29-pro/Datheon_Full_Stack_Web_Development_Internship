@@ -1,31 +1,23 @@
 # Task 3: Real-Time Weather Forecast
 
-A responsive real-time weather and 5-day forecast application built with HTML5, CSS (Flexbox and Grid), vanilla JavaScript, and a Vercel serverless function.
+A responsive real-time weather and 5-day forecast application built with HTML5, CSS (Flexbox and Grid), and vanilla JavaScript using the Open-Meteo API (no API key required).
 
 ## Features
 
-- Search any city for current weather and a 5-day forecast (starting from tomorrow in the city's local time)
-- Displays temperature, condition, day/night weather icons, humidity, wind speed (`km/h`), and pressure (`hPa`)
+- Search any city using the Open-Meteo Geocoding API and display the matched city and country
+- Displays current temperature, condition, day/night weather icons, humidity, wind speed (`km/h`), and pressure (`hPa`)
+- 5-day forecast starting from tomorrow in the city's local time
 - Dynamic flat sky-blue background shades for sunny, cloudy, rainy, and night conditions
 - Dark/light theme toggle persisted in `localStorage` with system preference fallback
-- Loading spinner and clear error handling for empty input, unknown cities, network failures, and unavailable service
+- Loading spinner and clear error handling for empty input, unknown cities, and network/API errors
 
 ## Tech Used
 
 - HTML5
 - CSS (Flexbox & Grid)
 - Vanilla JavaScript (`async/await`, `fetch`)
-- Vercel Serverless Functions (`api/weather.js`)
-- OpenWeatherMap API
-
-## Environment Variable
-
-Set `OPENWEATHER_API_KEY` in your Vercel project settings (or `.env` for `vercel dev`). Never commit API keys to the repository.
+- Open-Meteo Geocoding & Forecast APIs
 
 ## Run Locally
 
-Run with Vercel CLI so `/api/weather` is served:
-
-```bash
-vercel dev
-```
+Open `index.html` directly in a browser, or serve `task-3-weather-app/` with any static server.
