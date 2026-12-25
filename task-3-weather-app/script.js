@@ -140,7 +140,7 @@
     currentTempEl.textContent = `${Math.round(current.temperature_2m)}°C`;
     metricHumidity.textContent = `${Math.round(current.relative_humidity_2m)}%`;
     metricWind.textContent = `${Math.round(current.wind_speed_10m)} km/h`;
-    metricPressure.textContent = `${Math.round(current.surface_pressure)} hPa`;
+    metricPressure.textContent = `${Math.round(current.pressure_msl)} hPa`;
 
     updateBackgroundCondition(cond.type, isDay);
     currentSection.hidden = false;
@@ -210,7 +210,7 @@
       }
 
       const place = geoData.results[0];
-      const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=6`;
+      const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=6`;
       const weatherRes = await fetch(forecastUrl);
       if (!weatherRes.ok) {
         showError('Unable to fetch weather data right now. Please try again later.');

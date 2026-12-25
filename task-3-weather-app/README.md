@@ -1,5 +1,7 @@
 # Task 3: Real-Time Weather Forecast
 
+**Live:** https://yr-weather-app.vercel.app/
+
 A responsive real-time weather and 5-day forecast application built with HTML5, CSS (Flexbox and Grid), and vanilla JavaScript using the Open-Meteo API (no API key required).
 
 ## Features
