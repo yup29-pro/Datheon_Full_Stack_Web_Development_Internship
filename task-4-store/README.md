@@ -1,5 +1,7 @@
 # Task 4: E-Commerce Product Catalog & Shopping Cart
 
+**Live:** https://yr-e-store.vercel.app
+
 A responsive e-commerce product catalog and shopping cart built with HTML5, CSS Grid, and vanilla JavaScript (ES6+).
 
 ## Features
